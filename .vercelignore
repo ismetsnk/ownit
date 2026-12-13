@@ -1,0 +1,5 @@
+.env*.local
+.env
+.claude
+.next
+node_modules
