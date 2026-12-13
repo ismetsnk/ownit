@@ -1,0 +1,1431 @@
+{
+  "generatedAt": "2026-12-13T11:07:44.314Z",
+  "companies": {
+    "openai": [
+      {
+        "coinId": "openai-republic-pre-ipo",
+        "symbol": "PREOPAI",
+        "name": "OpenAI (Republic Pre-IPO)",
+        "issuer": "republic",
+        "issuerLabel": "Republic",
+        "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
+        "image": "https://coin-images.coingecko.com/coins/images/102173503/large/preopaireal.png?1779848125",
+        "decimals": 2
+      },
+      {
+        "coinId": "openai-prestocks-2",
+        "symbol": "OPENAI",
+        "name": "OpenAI PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+        "image": "https://coin-images.coingecko.com/coins/images/69480/large/openai.png?1758716318",
+        "decimals": 9
+      },
+      {
+        "coinId": "openai-tessera-pre-ipo",
+        "symbol": "TOPENAI",
+        "name": "OpenAI (Tessera Pre-IPO)",
+        "issuer": "tessera",
+        "issuerLabel": "Tessera",
+        "mint": "oPAiAikWTaFj9RYoRFD35ccfwhnMcB3ThgBZRHSkjTZ",
+        "image": "https://coin-images.coingecko.com/coins/images/102174222/large/tokenicon_T-OpenAI.png?1782570023",
+        "decimals": 9
+      }
+    ],
+    "anthropic": [
+      {
+        "coinId": "anthropic-xstock",
+        "symbol": "ANTX",
+        "name": "Anthropic xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+        "image": "https://coin-images.coingecko.com/coins/images/102180104/large/ANTx.png?1793861573",
+        "decimals": 8
+      },
+      {
+        "coinId": "anthropic-ondo-tokenized-stock",
+        "symbol": "ANTON",
+        "name": "Anthropic (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
+        "image": "https://coin-images.coingecko.com/coins/images/102180295/large/anton_160x160.png?1794897940",
+        "decimals": 9
+      },
+      {
+        "coinId": "anthropic-prestocks-2",
+        "symbol": "ANTHROPIC",
+        "name": "Anthropic PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+        "image": "https://coin-images.coingecko.com/coins/images/69479/large/anthropic.png?1758715980",
+        "decimals": 9
+      }
+    ],
+    "nvidia": [
+      {
+        "coinId": "nvidia-xstock",
+        "symbol": "NVDAX",
+        "name": "NVIDIA xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+        "image": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
+        "decimals": 8
+      },
+      {
+        "coinId": "nvidia-ondo-tokenized-stock",
+        "symbol": "NVDAON",
+        "name": "NVIDIA (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68623/large/nvdaon_160x160.png?1756130268",
+        "decimals": 9
+      },
+      {
+        "coinId": "nvidia-backpack-securities",
+        "symbol": "NVDA",
+        "name": "Nvidia (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+        "image": "https://coin-images.coingecko.com/coins/images/102174828/large/NVDA.png?1785008323",
+        "decimals": 6
+      },
+      {
+        "coinId": "nvdia-securitize-tokenized-stock",
+        "symbol": "NVDA",
+        "name": "NVIDIA (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+        "image": "https://coin-images.coingecko.com/coins/images/102180534/large/nvda.png?1796286192",
+        "decimals": 6
+      }
+    ],
+    "figure": [
+      {
+        "coinId": "figure-ai-prestocks",
+        "symbol": "FIGURE",
+        "name": "Figure AI PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "PreZad18qfPtbxNpMtMuAuX2zVpvkEU8DnJx56faCWd",
+        "image": "https://coin-images.coingecko.com/coins/images/68032/large/figure.png?1754623629",
+        "decimals": 9
+      }
+    ],
+    "neuralink": [
+      {
+        "coinId": "neuralink-prestocks",
+        "symbol": "NEURAL",
+        "name": "Neuralink PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S",
+        "image": "https://coin-images.coingecko.com/coins/images/68044/large/neuralink.png?1792723249",
+        "decimals": 9
+      }
+    ],
+    "netflix": [
+      {
+        "coinId": "netflix-xstock",
+        "symbol": "NFLXX",
+        "name": "Netflix xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+        "image": "https://coin-images.coingecko.com/coins/images/55632/large/Ticker_NFLX__Company_Name_Netflix_Inc.__size_200x200_2x.png?1746862692",
+        "decimals": 8
+      },
+      {
+        "coinId": "netflix-ondo-tokenized-stock",
+        "symbol": "NFLXON",
+        "name": "Netflix (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68649/large/nflxon_160x160.png?1756156245",
+        "decimals": 9
+      },
+      {
+        "coinId": "netflix-securitize-tokenized-stock",
+        "symbol": "NFLX",
+        "name": "Netflix (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "3i57nfnGeTccVgPfNG2PGAkdH7Mfs81mG2CwijtBTbcX",
+        "image": "https://coin-images.coingecko.com/coins/images/102180533/large/nflx.png?1796285930",
+        "decimals": 6
+      }
+    ],
+    "alphabet": [
+      {
+        "coinId": "alphabet-xstock",
+        "symbol": "GOOGLX",
+        "name": "Alphabet xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+        "image": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
+        "decimals": 8
+      },
+      {
+        "coinId": "alphabet-class-a-ondo-tokenized-stock",
+        "symbol": "GOOGLON",
+        "name": "Alphabet Class A (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68606/large/googlon_160x160.png?1756130033",
+        "decimals": 9
+      },
+      {
+        "coinId": "alphabet-class-c-ondo-tokenized-stock",
+        "symbol": "GOOGON",
+        "name": "Alphabet Class C (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "jcA9zXHWuTuDFDDDDYJTNhersed1B5etkuB6X9Eondo",
+        "image": "https://coin-images.coingecko.com/coins/images/102176871/large/googleon.png?1788934734",
+        "decimals": 9
+      },
+      {
+        "coinId": "alphabet-backpack-securities",
+        "symbol": "GOOGL",
+        "name": "Alphabet (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+        "image": "https://coin-images.coingecko.com/coins/images/102174832/large/GOOGL.png?1785008918",
+        "decimals": 6
+      },
+      {
+        "coinId": "alphabet-class-a-securitize-tokenized-stock",
+        "symbol": "GOOGL",
+        "name": "Alphabet Class A (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK",
+        "image": "https://coin-images.coingecko.com/coins/images/102180497/large/googl-sec.png?1796191028",
+        "decimals": 6
+      }
+    ],
+    "meta": [
+      {
+        "coinId": "meta-xstock",
+        "symbol": "METAX",
+        "name": "Meta xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+        "image": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
+        "decimals": 8
+      },
+      {
+        "coinId": "meta-platforms-ondo-tokenized-stock",
+        "symbol": "METAON",
+        "name": "Meta Platforms (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68645/large/metaon_160x160.png?1756156152",
+        "decimals": 9
+      },
+      {
+        "coinId": "meta-platforms-backpack-securities",
+        "symbol": "META",
+        "name": "Meta Platforms (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+        "image": "https://coin-images.coingecko.com/coins/images/102174778/large/META.png?1784799722",
+        "decimals": 6
+      },
+      {
+        "coinId": "meta-platforms-securitize-tokenized-stock",
+        "symbol": "META",
+        "name": "Meta Platforms (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1",
+        "image": "https://coin-images.coingecko.com/coins/images/102180498/large/meta-secz.png?1796191317",
+        "decimals": 6
+      }
+    ],
+    "disney": [
+      {
+        "coinId": "disney-ondo-tokenized-stock",
+        "symbol": "DISON",
+        "name": "Disney (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68587/large/dison_160x160.png?1756129802",
+        "decimals": 9
+      }
+    ],
+    "spotify": [
+      {
+        "coinId": "spotify-ondo-tokenized-stock",
+        "symbol": "SPOTON",
+        "name": "Spotify (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "jzCvs2Pk8tDcfsFRqnEMjurgaQW4iQfEkandUR8ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68627/large/spoton_160x160.png?1756130300",
+        "decimals": 9
+      }
+    ],
+    "reddit": [
+      {
+        "coinId": "reddit-ondo-tokenized-stock",
+        "symbol": "RDDTON",
+        "name": "Reddit (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68585/large/rddton_160x160.png?1756129789",
+        "decimals": 9
+      }
+    ],
+    "snap": [
+      {
+        "coinId": "snap-ondo-tokenized",
+        "symbol": "SNAPON",
+        "name": "Snap (Ondo Tokenized)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "a2cXfonVgQ6cKB4Lm8YZsPry39VZSA562bwmRSiondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71465/large/snapon_160x160.png?1767890903",
+        "decimals": 9
+      }
+    ],
+    "amc": [
+      {
+        "coinId": "amc-entertainment-backpack-securities",
+        "symbol": "AMC",
+        "name": "AMC Entertainment (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+        "image": "https://coin-images.coingecko.com/coins/images/102176746/large/backpack_securities.png?1788634647",
+        "decimals": 6
+      },
+      {
+        "coinId": "amc-entertainment-ondo-tokenized-stocks",
+        "symbol": "AMCON",
+        "name": "AMC Entertainment (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71400/large/amcon_160x160.png?1767874892",
+        "decimals": 9
+      }
+    ],
+    "adobe": [
+      {
+        "coinId": "adobe-ondo-tokenized-stock",
+        "symbol": "ADBEON",
+        "name": "Adobe (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68622/large/adbeon_160x160.png?1756130258",
+        "decimals": 9
+      }
+    ],
+    "apple": [
+      {
+        "coinId": "apple-xstock",
+        "symbol": "AAPLX",
+        "name": "Apple xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+        "image": "https://coin-images.coingecko.com/coins/images/55586/large/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png?1746807196",
+        "decimals": 8
+      },
+      {
+        "coinId": "apple-ondo-tokenized-stock",
+        "symbol": "AAPLON",
+        "name": "Apple (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68616/large/aaplon_160x160.png?1756130122",
+        "decimals": 9
+      },
+      {
+        "coinId": "apple-backpack-securities",
+        "symbol": "AAPL",
+        "name": "Apple (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+        "image": "https://coin-images.coingecko.com/coins/images/102174768/large/apple-logo-black-background-jw0e3716wxz5qb3s.jpg?1784798206",
+        "decimals": 6
+      },
+      {
+        "coinId": "apple-securitize-tokenized-stock",
+        "symbol": "AAPL",
+        "name": "Apple (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+        "image": "https://coin-images.coingecko.com/coins/images/102180494/large/aapl-securitize.png?1796190034",
+        "decimals": 6
+      }
+    ],
+    "microsoft": [
+      {
+        "coinId": "microsoft-xstock",
+        "symbol": "MSFTX",
+        "name": "Microsoft xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+        "image": "https://coin-images.coingecko.com/coins/images/55630/large/Ticker_MSFT__Company_Name_Microsoft_Inc.__size_200x200_2x.png?1746862508",
+        "decimals": 8
+      },
+      {
+        "coinId": "microsoft-ondo-tokenized-stock",
+        "symbol": "MSFTON",
+        "name": "Microsoft (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68625/large/msfton_160x160.png?1756130286",
+        "decimals": 9
+      },
+      {
+        "coinId": "microsoft-securitize-tokenized-stock",
+        "symbol": "MSFT",
+        "name": "Microsoft (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ",
+        "image": "https://coin-images.coingecko.com/coins/images/102180499/large/msft-secz.png?1796191516",
+        "decimals": 6
+      }
+    ],
+    "amd": [
+      {
+        "coinId": "amd-xstock",
+        "symbol": "AMDX",
+        "name": "AMD xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+        "image": "https://coin-images.coingecko.com/coins/images/69642/large/Ticker_AMDx__Company_Name_AMD__size_200x200.png?1759233775",
+        "decimals": 8
+      },
+      {
+        "coinId": "amd-ondo-tokenized-stock",
+        "symbol": "AMDON",
+        "name": "AMD (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68589/large/amdon_160x160.png?1756129814",
+        "decimals": 9
+      }
+    ],
+    "intel": [
+      {
+        "coinId": "intel-xstock",
+        "symbol": "INTCX",
+        "name": "Intel xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+        "image": "https://coin-images.coingecko.com/coins/images/55615/large/Ticker_INTC__Company_Name_Intel_Corp__size_200x200_2x.png?1746858925",
+        "decimals": 8
+      },
+      {
+        "coinId": "intel-ondo-tokenized-stock",
+        "symbol": "INTCON",
+        "name": "Intel (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68557/large/intcon_160x160.png?1756105832",
+        "decimals": 9
+      },
+      {
+        "coinId": "intel-backpack-securities",
+        "symbol": "INTC",
+        "name": "Intel (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF",
+        "image": "https://coin-images.coingecko.com/coins/images/102174645/large/Screenshot_2026-07-22_at_2.26.26%E2%80%AFPM.png?1784772792",
+        "decimals": 6
+      }
+    ],
+    "qualcomm": [
+      {
+        "coinId": "qualcomm-ondo-tokenized-stock",
+        "symbol": "QCOMON",
+        "name": "Qualcomm (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "hrmX7MV5hifoaBVjnrdpz698yABxrbBNAcWtWo9ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68563/large/qcomon_160x160.png?1756106020",
+        "decimals": 9
+      }
+    ],
+    "arm": [
+      {
+        "coinId": "arm-holdings-plc-ondo-tokenized-stock",
+        "symbol": "ARMON",
+        "name": "Arm Holdings plc (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68572/large/armon_160x160.png?1756106342",
+        "decimals": 9
+      }
+    ],
+    "tsmc": [
+      {
+        "coinId": "taiwan-semiconductor-manufacturing-ondo-tokenized-stock",
+        "symbol": "TSMON",
+        "name": "Taiwan Semiconductor Manufacturing (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68598/large/tsmon_160x160.png?1756129915",
+        "decimals": 9
+      },
+      {
+        "coinId": "tsmc-xstock",
+        "symbol": "TSMX",
+        "name": "TSMC xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+        "image": "https://coin-images.coingecko.com/coins/images/69641/large/Ticker_TSMx__Company_Name_TSMC__size_200x200.png?1759233773",
+        "decimals": 8
+      }
+    ],
+    "amazon": [
+      {
+        "coinId": "amazon-xstock",
+        "symbol": "AMZNX",
+        "name": "Amazon xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+        "image": "https://coin-images.coingecko.com/coins/images/55590/large/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png?1746809003",
+        "decimals": 8
+      },
+      {
+        "coinId": "amazon-ondo-tokenized-stock",
+        "symbol": "AMZNON",
+        "name": "Amazon (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68604/large/amznon_160x160.png?1756129958",
+        "decimals": 9
+      },
+      {
+        "coinId": "amazon-backpack-securities",
+        "symbol": "AMZN",
+        "name": "Amazon (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+        "image": "https://coin-images.coingecko.com/coins/images/102174773/large/AMZN.png?1784798800",
+        "decimals": 6
+      },
+      {
+        "coinId": "amazon-securitize-tokenized-stock",
+        "symbol": "AMZN",
+        "name": "Amazon (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP",
+        "image": "https://coin-images.coingecko.com/coins/images/102180495/large/amzn-securitze.png?1796190427",
+        "decimals": 6
+      }
+    ],
+    "costco": [
+      {
+        "coinId": "costco-ondo-tokenized-stock",
+        "symbol": "COSTON",
+        "name": "Costco (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68648/large/coston_160x160.png?1756156219",
+        "decimals": 9
+      }
+    ],
+    "pdd": [
+      {
+        "coinId": "pdd-holdings-ondo-tokenized",
+        "symbol": "PDDON",
+        "name": "PDD Holdings (Ondo Tokenized)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71455/large/pddon_160x160.png?1767890129",
+        "decimals": 9
+      }
+    ],
+    "alibaba": [
+      {
+        "coinId": "alibaba-ondo-tokenized-stock",
+        "symbol": "BABAON",
+        "name": "Alibaba (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68600/large/babaon_160x160.png?1756129931",
+        "decimals": 9
+      }
+    ],
+    "jd": [
+      {
+        "coinId": "jd-com-ondo-tokenized-stock",
+        "symbol": "JDON",
+        "name": "JD.com (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "E1aUS5nyv7kaBzdQzPVJW5zfaMgoUJpKYzdnFS2ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68573/large/jdon_160x160.png?1756106373",
+        "decimals": 9
+      }
+    ],
+    "walmart": [
+      {
+        "coinId": "walmart-xstock",
+        "symbol": "WMTX",
+        "name": "Walmart xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xs151QeqTCiuKtinzfRATnUESM2xTU6V9Wy8Vy538ci",
+        "image": "https://coin-images.coingecko.com/coins/images/55643/large/Ticker_WMT__Company_Name_Walmart__size_200x200_2x.png?1746863900",
+        "decimals": 8
+      },
+      {
+        "coinId": "walmart-ondo-tokenized-stock",
+        "symbol": "WMTON",
+        "name": "Walmart (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "LZddqAqKqJW9oMZSjTxCUmbmzBRQtv9gMkD9hZ3ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68582/large/wmton_160x160.png?1756129770",
+        "decimals": 9
+      }
+    ],
+    "nike": [
+      {
+        "coinId": "nike-ondo-tokenized-stock",
+        "symbol": "NKEON",
+        "name": "Nike (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68556/large/nkeon_160x160.png?1756105802",
+        "decimals": 9
+      },
+      {
+        "coinId": "nike-backpack-securities",
+        "symbol": "NKE",
+        "name": "NIKE (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+        "image": "https://coin-images.coingecko.com/coins/images/102176887/large/NIKE.png?1788961661",
+        "decimals": 6
+      }
+    ],
+    "shopify": [
+      {
+        "coinId": "shopify-ondo-tokenized-stock",
+        "symbol": "SHOPON",
+        "name": "Shopify (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68584/large/shopon_160x160.png?1756129783",
+        "decimals": 9
+      }
+    ],
+    "homedepot": [
+      {
+        "coinId": "home-depot-xstock",
+        "symbol": "HDX",
+        "name": "Home Depot xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XszjVtyhowGjSC5odCqBpW1CtXXwXjYokymrk7fGKD3",
+        "image": "https://coin-images.coingecko.com/coins/images/55612/large/Ticker_HD__Company_Name_Home_Depot__size_200x200_2x.png?1746858853",
+        "decimals": 8
+      },
+      {
+        "coinId": "home-depot-ondo-tokenized-stock",
+        "symbol": "HDON",
+        "name": "Home Depot (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "MtEXKVN3Pcggy8MPA3eJr15H6SK3RXheScqj9qtondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71427/large/hdon_160x160.png?1767882478",
+        "decimals": 9
+      }
+    ],
+    "coupang": [
+      {
+        "coinId": "coupang-ondo-tokenized-stocks",
+        "symbol": "CPNGON",
+        "name": "Coupang (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "NKyzy31w2J7odLb2CW3Ft4fpKXkW3LBt1pvpkVLondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71417/large/cpngon_160x160.png?1767880918",
+        "decimals": 9
+      }
+    ],
+    "starbucks": [
+      {
+        "coinId": "starbucks-ondo-tokenized-stock",
+        "symbol": "SBUXON",
+        "name": "Starbucks (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "iPFqjcZQTNMNXA4kbShbMhfAVD8yr8Uq9UtXMV6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68564/large/sbuxon_160x160.png?1756106053",
+        "decimals": 9
+      }
+    ],
+    "mcdonalds": [
+      {
+        "coinId": "mcdonald-s-ondo-tokenized-stock",
+        "symbol": "MCDON",
+        "name": "McDonald's (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "EUbJjmDt8JA222M91bVLZs211siZ2jzbFArH9N3ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68620/large/mcdon_160x160.png?1756130244",
+        "decimals": 9
+      },
+      {
+        "coinId": "mcdonald-s-xstock",
+        "symbol": "MCDX",
+        "name": "McDonald's xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+        "image": "https://coin-images.coingecko.com/coins/images/55625/large/Ticker_MCD__Company_Name_McDonalds__size_200x200_2x.png?1746862066",
+        "decimals": 8
+      }
+    ],
+    "cocacola": [
+      {
+        "coinId": "coca-cola-xstock",
+        "symbol": "KOX",
+        "name": "Coca-Cola xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
+        "image": "https://coin-images.coingecko.com/coins/images/55622/large/Ticker_KO__Company_Name_CokeCola__size_200x200_2x.png?1746861996",
+        "decimals": 8
+      },
+      {
+        "coinId": "coca-cola-ondo-tokenized-stock",
+        "symbol": "KOON",
+        "name": "Coca-Cola (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68569/large/koon_160x160.png?1756106230",
+        "decimals": 9
+      }
+    ],
+    "chipotle": [
+      {
+        "coinId": "chipotle-ondo-tokenized-stock",
+        "symbol": "CMGON",
+        "name": "Chipotle (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "5owVsVFSHACQuippFYdLp3qWRobp2EGcwxMmsr6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68567/large/cmgon_160x160.png?1756106157",
+        "decimals": 9
+      }
+    ],
+    "pepsico": [
+      {
+        "coinId": "pepsico-ondo-tokenized-stock",
+        "symbol": "PEPON",
+        "name": "PepsiCo (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68588/large/pepon_160x160.png?1756129807",
+        "decimals": 9
+      },
+      {
+        "coinId": "pepsico-xstock",
+        "symbol": "PEPX",
+        "name": "PepsiCo xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF",
+        "image": "https://coin-images.coingecko.com/coins/images/55634/large/Ticker_PEP__Company_Name_Pepsico__size_200x200_2x.png?1746862740",
+        "decimals": 8
+      }
+    ],
+    "wendys": [
+      {
+        "coinId": "the-wendy-s-company-backpack-securities",
+        "symbol": "WEN",
+        "name": "The Wendy's Company (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "WENAZ2WyPbmgvUcKfQ8hyMDfBQP9bZ65hsZ5KTFrRGZ",
+        "image": "https://coin-images.coingecko.com/coins/images/102178402/large/WEN.png?1789482232",
+        "decimals": 6
+      }
+    ],
+    "krispykreme": [
+      {
+        "coinId": "krispy-kreme-inc-common-stock-backpack-securities",
+        "symbol": "DNUT",
+        "name": "Krispy Kreme, Inc. Common Stock (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "DNUTsCvKbKwu2RM72cUuW3TD9YpzArzACcqYQssjPLSk",
+        "image": "https://coin-images.coingecko.com/coins/images/102178396/large/DNUT.png?1789474290",
+        "decimals": 6
+      }
+    ],
+    "visa": [
+      {
+        "coinId": "visa-ondo-tokenized-stock",
+        "symbol": "VON",
+        "name": "Visa (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "kxEW4oJL75K37VeXaZF1ynbHQATQwhECQKN1374ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68626/large/von_160x160.png?1756130294",
+        "decimals": 9
+      },
+      {
+        "coinId": "visa-xstock",
+        "symbol": "VX",
+        "name": "Visa xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsqgsbXwWogGJsNcVZ3TyVouy2MbTkfCFhCGGGcQZ2p",
+        "image": "https://coin-images.coingecko.com/coins/images/55642/large/Ticker_V__Company_Name_Visa__size_200x200_2x.png?1746863879",
+        "decimals": 8
+      }
+    ],
+    "mastercard": [
+      {
+        "coinId": "mastercard-ondo-tokenized-stock",
+        "symbol": "MAON",
+        "name": "Mastercard (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "EsVHcyRxXFJCLMiuYLWhoDygrNe1BJGpYeZ17X7ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68617/large/maon_160x160.png?1756130130",
+        "decimals": 9
+      },
+      {
+        "coinId": "mastercard-xstock",
+        "symbol": "MAX",
+        "name": "Mastercard xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsApJFV9MAktqnAc6jqzsHVujxkGm9xcSUffaBoYLKC",
+        "image": "https://coin-images.coingecko.com/coins/images/55624/large/Ticker_MA__Company_Name_Mastercard__size_200x200_2x.png?1746862053",
+        "decimals": 8
+      }
+    ],
+    "paypal": [
+      {
+        "coinId": "paypal-ondo-tokenized-stock",
+        "symbol": "PYPLON",
+        "name": "PayPal (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68551/large/pyplon_160x160.png?1756105622",
+        "decimals": 9
+      },
+      {
+        "coinId": "paypal-xstock",
+        "symbol": "PYPLX",
+        "name": "PayPal xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XshWQWYVp5ff8CrAEsGmLVKD47nBWi3Ygn5v8wXK27G",
+        "image": "https://coin-images.coingecko.com/coins/images/69635/large/Ticker_PYPLx__Company_Name_PYPLx__size_200x200.png?1759233606",
+        "decimals": 8
+      }
+    ],
+    "coinbase": [
+      {
+        "coinId": "coinbase-xstock",
+        "symbol": "COINX",
+        "name": "Coinbase xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+        "image": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
+        "decimals": 8
+      },
+      {
+        "coinId": "coinbase-ondo-tokenized-stock",
+        "symbol": "COINON",
+        "name": "Coinbase (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68612/large/coinon_160x160.png?1756130090",
+        "decimals": 9
+      }
+    ],
+    "robinhood": [
+      {
+        "coinId": "robinhood-xstock",
+        "symbol": "HOODX",
+        "name": "Robinhood xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+        "image": "https://coin-images.coingecko.com/coins/images/55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png?1746858880",
+        "decimals": 8
+      },
+      {
+        "coinId": "robinhood-markets-ondo-tokenized-stock",
+        "symbol": "HOODON",
+        "name": "Robinhood Markets (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68581/large/hoodon_160x160.png?1756129765",
+        "decimals": 9
+      }
+    ],
+    "circle": [
+      {
+        "coinId": "circle-xstock",
+        "symbol": "CRCLX",
+        "name": "Circle xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+        "image": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
+        "decimals": 8
+      },
+      {
+        "coinId": "circle-internet-group-ondo-tokenized-stock",
+        "symbol": "CRCLON",
+        "name": "Circle Internet Group (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68595/large/crclon_160x160.png?1756129889",
+        "decimals": 9
+      },
+      {
+        "coinId": "circle-internet-group-securitize-tokenized-stock",
+        "symbol": "CRCL",
+        "name": "Circle Internet Group (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h",
+        "image": "https://coin-images.coingecko.com/coins/images/102180496/large/crcl-sec.png?1796190765",
+        "decimals": 6
+      }
+    ],
+    "polymarket": [
+      {
+        "coinId": "polymarket-prestocks",
+        "symbol": "POLYMARKET",
+        "name": "Polymarket PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP",
+        "image": "https://coin-images.coingecko.com/coins/images/102172152/large/polymarket.png?1771923515",
+        "decimals": 9
+      }
+    ],
+    "kalshi": [
+      {
+        "coinId": "tessera-kalshi-tokenized-share",
+        "symbol": "TKALSHI",
+        "name": "Kalshi (Tessera Pre-IPO)",
+        "issuer": "tessera",
+        "issuerLabel": "Tessera",
+        "mint": "TKLSidmLVt3cqGaaodG8tyRzoANfQwoh67AccjmubeZ",
+        "image": "https://coin-images.coingecko.com/coins/images/102173280/large/tokenicon_T-Kalshi.png?1778770943",
+        "decimals": 9
+      },
+      {
+        "coinId": "kalshi-prestocks",
+        "symbol": "KALSHI",
+        "name": "Kalshi PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "PreLWGkkeqG1s4HEfFZSy9moCrJ7btsHuUtfcCeoRua",
+        "image": "https://coin-images.coingecko.com/coins/images/102172153/large/kalshi.png?1771923895",
+        "decimals": 9
+      }
+    ],
+    "berkshire": [
+      {
+        "coinId": "berkshire-hathaway-xstock",
+        "symbol": "BRK.BX",
+        "name": "Berkshire Hathaway xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+        "image": "https://coin-images.coingecko.com/coins/images/55599/large/Ticker_BRK.B__Company_Name_berkshire-hathaway__size_200x200_2x.png?1746857982",
+        "decimals": 8
+      }
+    ],
+    "jpmorgan": [
+      {
+        "coinId": "jpmorgan-chase-xstock",
+        "symbol": "JPMX",
+        "name": "JPMorgan Chase xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsMAqkcKsUewDrzVkait4e5u4y8REgtyS7jWgCpLV2C",
+        "image": "https://coin-images.coingecko.com/coins/images/55621/large/Ticker_JPM__Company_Name_JPMorganChase__size_200x200_2x.png?1746861978",
+        "decimals": 8
+      },
+      {
+        "coinId": "jpmorgan-chase-ondo-tokenized-stock",
+        "symbol": "JPMON",
+        "name": "JPMorgan Chase (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "E5Gczsavxcomqf6Cw1sGCKLabL1xYD2FzKxVoB4ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68602/large/jpmon_160x160.png?1756129944",
+        "decimals": 9
+      }
+    ],
+    "bofa": [
+      {
+        "coinId": "bank-of-america-xstock",
+        "symbol": "BACX",
+        "name": "Bank of America xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XswsQk4duEQmCbGzfqUUWYmi7pV7xpJ9eEmLHXCaEQP",
+        "image": "https://coin-images.coingecko.com/coins/images/55595/large/Ticker_BAC__Company_Name_Bank_of_America_Corporation__size_200x200_2x.png?1746809283",
+        "decimals": 8
+      },
+      {
+        "coinId": "bank-of-america-ondo-tokenized-stocks",
+        "symbol": "BACON",
+        "name": "Bank of America (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "Wk8gC6iTNp8dqd4ghkJ3h1giiUnyhykwHh7tYWjondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71408/large/bacon_160x160.png?1767876029",
+        "decimals": 9
+      }
+    ],
+    "spacex": [
+      {
+        "coinId": "spacex-xstocks",
+        "symbol": "SPCXX",
+        "name": "SpaceX xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+        "image": "https://coin-images.coingecko.com/coins/images/102173688/large/SPCXx.png?1780961372",
+        "decimals": 8
+      },
+      {
+        "coinId": "spacex-ondo-tokenized-stock",
+        "symbol": "SPCXON",
+        "name": "SpaceX (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo",
+        "image": "https://coin-images.coingecko.com/coins/images/102173730/large/spcxon.png?1781148349",
+        "decimals": 9
+      },
+      {
+        "coinId": "spacex-backpack-securities",
+        "symbol": "SPCX",
+        "name": "SpaceX (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+        "image": "https://coin-images.coingecko.com/coins/images/102173747/large/HbrI04tM_400x400.jpg?1781237061",
+        "decimals": 6
+      },
+      {
+        "coinId": "spacex-prestocks-2",
+        "symbol": "SPACEX",
+        "name": "SpaceX PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+        "image": "https://coin-images.coingecko.com/coins/images/69481/large/spacex.png?1758716531",
+        "decimals": 9
+      },
+      {
+        "coinId": "tessera-spacex-tokenized-share",
+        "symbol": "TSPACEX",
+        "name": "SpaceX (Tessera Pre-IPO)",
+        "issuer": "tessera",
+        "issuerLabel": "Tessera",
+        "mint": "TSPXcLV76s6V2zDiZQ18kBfcbnjaE2ZzNT3ga2Pd99v",
+        "image": "https://coin-images.coingecko.com/coins/images/102172096/large/tokenicon_T-SpaceX.png?1771557181",
+        "decimals": 9
+      }
+    ],
+    "tesla": [
+      {
+        "coinId": "tesla-xstock",
+        "symbol": "TSLAX",
+        "name": "Tesla xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+        "image": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+        "decimals": 8
+      },
+      {
+        "coinId": "tesla-ondo-tokenized-stock",
+        "symbol": "TSLAON",
+        "name": "Tesla (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68628/large/tslaon_160x160.png?1756130306",
+        "decimals": 9
+      },
+      {
+        "coinId": "tesla-backpack-securities",
+        "symbol": "TSLA",
+        "name": "Tesla (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+        "image": "https://coin-images.coingecko.com/coins/images/102174829/large/TSLA.png?1785008430",
+        "decimals": 6
+      },
+      {
+        "coinId": "tesla-securitize-tokenized-stock",
+        "symbol": "TSLA",
+        "name": "Tesla (Securitize Tokenized Stock)",
+        "issuer": "other",
+        "issuerLabel": "Other issuer",
+        "mint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv",
+        "image": "https://coin-images.coingecko.com/coins/images/102180536/large/tsla.png?1796286946",
+        "decimals": 6
+      }
+    ],
+    "toyota": [
+      {
+        "coinId": "toyota-ondo-tokenized-stock",
+        "symbol": "TMON",
+        "name": "Toyota (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "kbmF7ERJWMaaDswMprrH9gHSLya5D2RMBNgKqg3ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68583/large/tmon_160x160.png?1756129775",
+        "decimals": 9
+      }
+    ],
+    "airbnb": [
+      {
+        "coinId": "airbnb-ondo-tokenized-stock",
+        "symbol": "ABNBON",
+        "name": "Airbnb (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68565/large/abnbon_160x160.png?1756106088",
+        "decimals": 9
+      }
+    ],
+    "uber": [
+      {
+        "coinId": "uber-ondo-tokenized-stock",
+        "symbol": "UBERON",
+        "name": "Uber (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "KJNeFW3kk3ycPjXpC6cbuyckjeYHacc2ekhtAi5ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68562/large/uberon_160x160.png?1756105997",
+        "decimals": 9
+      },
+      {
+        "coinId": "uber-xstock",
+        "symbol": "UBERX",
+        "name": "Uber xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsAsZLF4MmsvS1sDxRMrUz7REjHfwbC9UAMXSRBqgEB",
+        "image": "https://coin-images.coingecko.com/coins/images/69640/large/Ticker_UBERx__Company_Name_UBER__size_200x200.png?1759233658",
+        "decimals": 8
+      }
+    ],
+    "rivian": [
+      {
+        "coinId": "rivian-automotive-ondo-tokenized",
+        "symbol": "RIVNON",
+        "name": "Rivian Automotive (Ondo Tokenized)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71463/large/rivnon_160x160.png?1767890637",
+        "decimals": 9
+      }
+    ],
+    "ford": [
+      {
+        "coinId": "ford-motor-ondo-tokenized-stock",
+        "symbol": "FON",
+        "name": "Ford Motor (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "5hT2o25X9tGXipwhLckaUdgnxrZ6Y8eiUwdhpLeondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71577/large/fon_160x160.webp?1768405022",
+        "decimals": 9
+      }
+    ],
+    "american": [
+      {
+        "coinId": "american-airlines-group-ondo-tokenized-stocks",
+        "symbol": "AALON",
+        "name": "American Airlines Group (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "9wYZetvT8J2ptfsRca5gzLBGvcUug38mp9yT3xaondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71401/large/abton_160x160.png?1767874963",
+        "decimals": 9
+      }
+    ],
+    "southwest": [
+      {
+        "coinId": "southwest-airlines-co-backpack-securities",
+        "symbol": "LUV",
+        "name": "Southwest Airlines Co. (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "LUV9GB51PNZNRyzzyYK3rtqFfvDvWtRiXZ34wVq2HrX",
+        "image": "https://coin-images.coingecko.com/coins/images/102178923/large/LUV.png?1790689181",
+        "decimals": 6
+      }
+    ],
+    "tripcom": [
+      {
+        "coinId": "trip-com-group-ondo-tokenized-stock",
+        "symbol": "TCOMON",
+        "name": "Trip.com Group (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "9PMjLqd8zPdKkJUXarnit5t7tPL3cCscwHzy7ATondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71584/large/tcomon_160x160.webp?1768406201",
+        "decimals": 9
+      }
+    ],
+    "novo": [
+      {
+        "coinId": "novo-nordisk-ondo-tokenized-stock",
+        "symbol": "NVOON",
+        "name": "Novo Nordisk (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "GeV7S8vjP8qdYZpdGv2Xi6e7MUMCk8NAAp2z7g5ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68554/large/nvoon_160x160.png?1756105715",
+        "decimals": 9
+      },
+      {
+        "coinId": "novo-nordisk-xstock",
+        "symbol": "NVOX",
+        "name": "Novo Nordisk xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsfAzPzYrYjd4Dpa9BU3cusBsvWfVB9gBcyGC87S57n",
+        "image": "https://coin-images.coingecko.com/coins/images/55652/large/Ticker_NOVO_B__Company_Name_SP500__size_200x200_2x.png?1746864314",
+        "decimals": 8
+      }
+    ],
+    "lilly": [
+      {
+        "coinId": "eli-lilly-xstock",
+        "symbol": "LLYX",
+        "name": "Eli Lilly xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xsnuv4omNoHozR6EEW5mXkw8Nrny5rB3jVfLqi6gKMH",
+        "image": "https://coin-images.coingecko.com/coins/images/55623/large/Ticker_LLY__Company_Name_Lilly__size_200x200_2x.png?1746862036",
+        "decimals": 8
+      },
+      {
+        "coinId": "eli-lilly-ondo-tokenized-stock",
+        "symbol": "LLYON",
+        "name": "Eli Lilly (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68643/large/llyon_160x160.png?1756156107",
+        "decimals": 9
+      },
+      {
+        "coinId": "eli-lilly-and-company-backpack-securities",
+        "symbol": "LLY",
+        "name": "Eli Lilly and Company (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+        "image": "https://coin-images.coingecko.com/coins/images/102175592/large/LLY.png?1787064947",
+        "decimals": 6
+      }
+    ],
+    "hims": [
+      {
+        "coinId": "hims-hers-health-ondo-tokenized-stock",
+        "symbol": "HIMSON",
+        "name": "Hims & Hers Health (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68553/large/himson_160x160.png?1756105686",
+        "decimals": 9
+      },
+      {
+        "coinId": "hims-hers-health-backpack-securities",
+        "symbol": "HIMS",
+        "name": "Hims & Hers Health (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+        "image": "https://coin-images.coingecko.com/coins/images/102174867/large/HIMS.png?1785235921",
+        "decimals": 6
+      }
+    ],
+    "oura": [
+      {
+        "coinId": "oura-prestocks",
+        "symbol": "OURA",
+        "name": "Oura PreStocks",
+        "issuer": "prestocks",
+        "issuerLabel": "PreStocks",
+        "mint": "Pre9atBqkocK1QngFy7Q7zvyQictEFpXdLi6bZ2qnYy",
+        "image": "https://coin-images.coingecko.com/coins/images/102179724/large/oura.png?1792723642",
+        "decimals": 9
+      }
+    ],
+    "pfizer": [
+      {
+        "coinId": "pfizer-xstock",
+        "symbol": "PFEX",
+        "name": "Pfizer xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw",
+        "image": "https://coin-images.coingecko.com/coins/images/55635/large/Ticker_PFE__Company_Name_pfizer__size_200x200_2x.png?1746863254",
+        "decimals": 8
+      },
+      {
+        "coinId": "pfizer-ondo-tokenized-stock",
+        "symbol": "PFEON",
+        "name": "Pfizer (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68549/large/pfeon_160x160.png?1756105512",
+        "decimals": 9
+      }
+    ],
+    "moderna": [
+      {
+        "coinId": "moderna-xstock",
+        "symbol": "MRNAX",
+        "name": "Moderna xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "XsViHjyRbiSBskjizb1gszGTmZqtAH8TuqwJ7sB5AcP",
+        "image": "https://coin-images.coingecko.com/coins/images/102175802/large/MRNA.webp?1787656673",
+        "decimals": 8
+      },
+      {
+        "coinId": "moderna-ondo-tokenized",
+        "symbol": "MRNAON",
+        "name": "Moderna (Ondo Tokenized)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo",
+        "image": "https://coin-images.coingecko.com/coins/images/71443/large/mrnaon_160x160.png?1767889634",
+        "decimals": 9
+      },
+      {
+        "coinId": "moderna-backpack-securities",
+        "symbol": "MRNA",
+        "name": "Moderna (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT",
+        "image": "https://coin-images.coingecko.com/coins/images/102175657/large/MRNA.png?1787277350",
+        "decimals": 6
+      }
+    ],
+    "taketwo": [
+      {
+        "coinId": "take-two-interactive-software-backpack-securities",
+        "symbol": "TTWO",
+        "name": "Take-Two Interactive Software (Backpack Securities)",
+        "issuer": "backpack",
+        "issuerLabel": "Backpack Securities",
+        "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+        "image": "https://coin-images.coingecko.com/coins/images/102175225/large/backpack_securities.png?1788858675",
+        "decimals": 6
+      }
+    ],
+    "gamestop": [
+      {
+        "coinId": "gamestop-xstock",
+        "symbol": "GMEX",
+        "name": "Gamestop xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+        "image": "https://coin-images.coingecko.com/coins/images/55607/large/Ticker_GME__Company_Name_gamestop__size_200x200_2x.png?1746858467",
+        "decimals": 8
+      },
+      {
+        "coinId": "gamestop-ondo-tokenized-stock",
+        "symbol": "GMEON",
+        "name": "GameStop (Ondo Tokenized Stock)",
+        "issuer": "ondo",
+        "issuerLabel": "Ondo Global Markets",
+        "mint": "aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo",
+        "image": "https://coin-images.coingecko.com/coins/images/68575/large/gmeon_160x160.png?1756864181",
+        "decimals": 9
+      }
+    ],
+    "roblox": [
+      {
+        "coinId": "roblox-xstock",
+        "symbol": "RBLXX",
+        "name": "Roblox xStock",
+        "issuer": "xstocks",
+        "issuerLabel": "xStocks",
+        "mint": "Xss5RAku5EH6UViFdvW7ss9xQjwQLsrs2opPMhb3k43",
+        "image": "https://coin-images.coingecko.com/coins/images/69648/large/Ticker_RBLXx__Company_Name_Roblox__size_200x200.png?1759233781",
+        "decimals": 8
+      }
+    ]
+  }
+}
