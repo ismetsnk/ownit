@@ -11,6 +11,7 @@ import { inputAmount, type RouteState } from "@/hooks/use-routes";
 import type { HoldingsResponse } from "@/lib/types";
 import { amount as fmtAmount, money } from "@/lib/format";
 import { CompanyLogo, Pill, Spinner } from "./ui";
+import { tweetIntent, type SharePick } from "@/lib/share";
 
 type LegStatus = "ready" | "building" | "built" | "signed" | "sending" | "done" | "failed" | "skipped";
 type Leg = { key: string; usd: number; route: RouteState; status: LegStatus; tx?: VersionedTransaction; requestId?: string; sig?: string; error?: string };
@@ -28,7 +29,8 @@ export function BuyModal({
   solUsd,
   currency,
   rate,
-  shareUrl,
+  picks,
+  origin,
   onClose,
   onDone,
 }: {
@@ -37,7 +39,8 @@ export function BuyModal({
   solUsd: number | null;
   currency: string;
   rate: number;
-  shareUrl: string;
+  picks: SharePick[];
+  origin: string;
   onClose: () => void;
   onDone: () => void;
 }) {
@@ -130,12 +133,8 @@ export function BuyModal({
 
   const doneLegs = legs.filter((l) => l.status === "done");
   const failedLegs = legs.filter((l) => l.status === "failed");
-  const tweet = encodeURIComponent(
-    `I just became a shareholder in ${doneLegs.length || buyable.length} companies I pay every month: ${buyable
-      .slice(0, 5)
-      .map((l) => COMPANY_BY_KEY.get(l.key)!.name)
-      .join(", ")}${buyable.length > 5 ? "…" : ""}. Onchain, on Solana.\n\nBuilt with @coingecko_api data for @superteam #LongTail`,
-  );
+  // Share what was actually bought, as a Blink others can buy from.
+  const ownedPicks = picks.filter((p) => doneLegs.some((l) => l.key === p.key));
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label="Buy your basket">
@@ -212,12 +211,12 @@ export function BuyModal({
             <>
               {doneLegs.length > 0 && (
                 <a
-                  href={`https://x.com/intent/post?text=${tweet}&url=${encodeURIComponent(shareUrl)}`}
+                  href={tweetIntent(origin, ownedPicks.length ? ownedPicks : picks, true)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
                 >
-                  <Share2 className="h-4 w-4" /> Share my life portfolio
+                  <Share2 className="h-4 w-4" /> Share it as a Blink on X
                 </a>
               )}
               {failedLegs.length > 0 && (

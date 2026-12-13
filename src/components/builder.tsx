@@ -13,6 +13,8 @@ import { WhatIfCard } from "./what-if";
 import { VersionsDrawer } from "./versions-drawer";
 import { BuyModal } from "./buy-modal";
 import { CoinGeckoCredit, CompanyLogo, Pill, Spinner } from "./ui";
+import { BlinkCard } from "./blink-card";
+import { pageUrl } from "@/lib/share";
 
 type Sel = { key: string; monthly: number }[];
 const STORE = "ownit:v1";
@@ -77,19 +79,29 @@ export function Builder() {
     setSel((s) => (s.some((x) => x.key === key) ? s.filter((x) => x.key !== key) : [...s, { key, monthly: COMPANY_BY_KEY.get(key)!.monthly }]));
   }, []);
 
-  const addMany = useCallback((found: Found[]) => {
-    setSel((s) => {
-      const next = [...s];
-      for (const f of found) {
-        const i = next.findIndex((x) => x.key === f.key);
-        const monthly = f.monthly ?? COMPANY_BY_KEY.get(f.key)!.monthly;
-        if (i >= 0) next[i] = { ...next[i], monthly: f.monthly ?? next[i].monthly };
-        else next.push({ key: f.key, monthly });
-      }
-      return next;
-    });
-    setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
-  }, []);
+  // Amounts found in a statement or screenshot can be in any currency: store them in USD.
+  const rates = fx.rates;
+  const addMany = useCallback(
+    (found: Found[]) => {
+      const toUsd = (f: Found) => {
+        if (!f.money) return null;
+        const r = f.money.currency === "usd" ? 1 : rates[f.money.currency];
+        return r ? Math.round((f.money.amount / r) * 100) / 100 : null;
+      };
+      setSel((s) => {
+        const next = [...s];
+        for (const f of found) {
+          const usd = toUsd(f);
+          const i = next.findIndex((x) => x.key === f.key);
+          if (i >= 0) next[i] = { ...next[i], monthly: usd ?? next[i].monthly };
+          else next.push({ key: f.key, monthly: usd ?? COMPANY_BY_KEY.get(f.key)!.monthly });
+        }
+        return next;
+      });
+      setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    },
+    [rates],
+  );
 
   const setMonthly = (key: string, monthly: number) => setSel((s) => s.map((x) => (x.key === key ? { ...x, monthly } : x)));
 
@@ -117,11 +129,8 @@ export function Builder() {
   const loadingRoutes = legs.some((l) => !routes[l.key] || routes[l.key].status === "loading");
   const tooSmall = legs.some((l) => l.usd > 0 && l.usd < 1);
 
-  const shareUrl = useMemo(() => {
-    const base = typeof window !== "undefined" ? window.location.origin : "";
-    const p = sel.map((s) => `${s.key}:${Math.round(s.monthly * 100) / 100}`).join(",");
-    return `${base}/s?p=${encodeURIComponent(p)}&b=${budget}`;
-  }, [sel, budget]);
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const shareUrl = useMemo(() => pageUrl(origin, sel, budget), [origin, sel, budget]);
 
   return (
     <>
@@ -273,6 +282,7 @@ export function Builder() {
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />} {copied ? "Link copied" : "Copy a link to this portfolio"}
                 </button>
               </div>
+              <BlinkCard picks={sel} origin={origin} owned={false} />
               <WhatIfCard rows={historyRows} histories={histories} currency={currency} rate={rate} />
             </aside>
           </div>
@@ -297,7 +307,8 @@ export function Builder() {
           solUsd={fx.solUsd}
           currency={currency}
           rate={rate}
-          shareUrl={shareUrl}
+          picks={sel}
+          origin={origin}
           onClose={() => setBuying(false)}
           onDone={() => {}}
         />

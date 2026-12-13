@@ -115,15 +115,98 @@ export function detectBrands(text: string, companies: { key: string; aliases: st
   return found.sort((a, b) => a.index - b.index);
 }
 
-/** Pull a money amount that sits on the same line as a brand, e.g. "NETFLIX.COM  15.49". */
-export function amountNear(text: string, alias: string): number | null {
+export type Money = { amount: number; currency: string };
+
+// Word-bounded codes so "entry", "years" or "term" don't read as currencies.
+const CURRENCY_MARKS: [RegExp, string][] = [
+  [/r\$|\bbrl\b/i, "brl"],
+  [/\$|\busd\b/i, "usd"],
+  [/€|\beur\b/i, "eur"],
+  [/£|\bgbp\b/i, "gbp"],
+  [/₺|\btl\b|\btry\b/i, "try"],
+  [/₹|\binr\b/i, "inr"],
+  [/₦|\bngn\b/i, "ngn"],
+  [/¥|\bjpy\b/i, "jpy"],
+  [/₩|\bkrw\b/i, "krw"],
+  [/\bmyr\b/i, "myr"],
+  [/₱|\bphp\b/i, "php"],
+];
+
+/** The currency a whole document is written in, if it says so anywhere. */
+export function documentCurrency(text: string): string | null {
+  const counts = new Map<string, number>();
+  for (const [re, code] of CURRENCY_MARKS) {
+    const n = (text.match(new RegExp(re.source, "gi")) ?? []).length;
+    if (n) counts.set(code, n);
+  }
+  // "R$" also contains "$": prefer BRL when it's present.
+  if (counts.has("brl")) counts.delete("usd");
+  if (!counts.size) return null;
+  const best = [...counts].sort((a, b) => b[1] - a[1])[0];
+  return best ? best[0] : null;
+}
+
+/** "1.299,99" / "1,299.99" / "15.49" / "15,49" → number. */
+function parseNumber(raw: string) {
+  const s = raw.replace(/\s/g, "");
+  const lastDot = s.lastIndexOf(".");
+  const lastComma = s.lastIndexOf(",");
+  const dec = Math.max(lastDot, lastComma);
+  if (dec === -1) return Number(s);
+  const int = s.slice(0, dec).replace(/[.,]/g, "");
+  return Number(`${int}.${s.slice(dec + 1)}`);
+}
+
+function periodFactor(context: string) {
+  const c = context.toLowerCase();
+  if (/\/\s?(yr|year)|per year|yearly|annual|annually|yıllık|\/\s?yıl/.test(c)) return 1 / 12;
+  if (/\/\s?(wk|week)|per week|weekly|haftalık/.test(c)) return 52 / 12;
+  return 1;
+}
+
+/**
+ * The amount on one line. A number with a currency sign next to it wins;
+ * otherwise the last number, since statements put the amount at the end and
+ * dates such as "03.12" at the start.
+ */
+function moneyInLine(line: string, fallbackCurrency: string): Money | null {
+  const re = /(?<![\d.,])(\d{1,3}(?:[.,\s]\d{3})+[.,]\d{2}|\d{1,5}[.,]\d{2})(?![\d.,]\d)/g;
+  const candidates: { amount: number; currency: string | null }[] = [];
+  for (const m of line.matchAll(re)) {
+    const amount = parseNumber(m[1]);
+    if (!(amount > 0 && amount < 50_000)) continue;
+    const start = m.index ?? 0;
+    const before = line.slice(Math.max(0, start - 4), start);
+    const after = line.slice(start + m[1].length, start + m[1].length + 5);
+    const mark = CURRENCY_MARKS.find(([r]) => r.test(before) || r.test(after));
+    candidates.push({ amount, currency: mark ? mark[1] : null });
+  }
+  if (!candidates.length) return null;
+  const pick = candidates.find((c) => c.currency) ?? candidates[candidates.length - 1];
+  return { amount: Math.round(pick.amount * periodFactor(line) * 100) / 100, currency: pick.currency ?? fallbackCurrency };
+}
+
+/**
+ * Finds the money amount that belongs to a brand: on the same line as the
+ * brand ("NETFLIX.COM 15.49"), or on one of the next two lines, which is how
+ * subscription screens lay it out ("Spotify Premium" / "$11.99/month").
+ * Yearly and weekly prices are turned into a monthly amount.
+ */
+export function moneyNear(text: string, alias: string): Money | null {
   const lines = text.split(/\r?\n/);
+  const fallback = documentCurrency(text) ?? "usd";
   const a = alias.toLowerCase();
-  for (const line of lines) {
-    if (!line.toLowerCase().includes(a)) continue;
-    const nums = [...line.matchAll(/(?:[$€£₺]|usd|eur|try|tl)?\s?(\d{1,5}(?:[.,]\d{2}))(?!\d)/gi)].map((m) => Number(m[1].replace(",", ".")));
-    const val = nums.find((n) => n > 0 && n < 5000);
-    if (val) return val;
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].toLowerCase().includes(a)) continue;
+    for (let j = i; j <= Math.min(lines.length - 1, i + 2); j++) {
+      const found = moneyInLine(lines[j], fallback);
+      if (found) return found;
+    }
   }
   return null;
+}
+
+/** Back-compat helper: the amount only. */
+export function amountNear(text: string, alias: string): number | null {
+  return moneyNear(text, alias)?.amount ?? null;
 }
