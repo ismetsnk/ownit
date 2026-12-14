@@ -1,27 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { VersionedTransaction } from "@solana/web3.js";
 import { X, CheckCircle2, XCircle, ExternalLink, ShieldCheck, Share2 } from "lucide-react";
 import { COMPANY_BY_KEY } from "@/lib/universe";
-import { ultraExecute, ultraOrder, SOL_MINT, USDC_MINT } from "@/lib/jupiter";
+import { swapTransactionFor, SOL_MINT, USDC_MINT } from "@/lib/jupiter";
 import { inputAmount, type RouteState } from "@/hooks/use-routes";
 import type { HoldingsResponse } from "@/lib/types";
 import { amount as fmtAmount, money } from "@/lib/format";
 import { CompanyLogo, Pill, Spinner } from "./ui";
 import { tweetIntent, type SharePick } from "@/lib/share";
 
-type LegStatus = "ready" | "building" | "built" | "signed" | "sending" | "done" | "failed" | "skipped";
-type Leg = { key: string; usd: number; route: RouteState; status: LegStatus; tx?: VersionedTransaction; requestId?: string; sig?: string; error?: string };
+type LegStatus = "ready" | "building" | "built" | "sending" | "done" | "failed" | "skipped";
+type Leg = { key: string; usd: number; route: RouteState; status: LegStatus; sig?: string; error?: string };
 
 const b64ToBytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-const bytesToB64 = (bytes: Uint8Array) => {
-  let s = "";
-  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
-  return btoa(s);
-};
 
 export function BuyModal({
   legs: initial,
@@ -46,7 +41,8 @@ export function BuyModal({
   onDone: () => void;
   onPayWith: (mint: string) => void;
 }) {
-  const { publicKey, signAllTransactions, signTransaction, wallet } = useWallet();
+  const { publicKey, sendTransaction, wallet } = useWallet();
+  const { connection } = useConnection();
   const { setVisible } = useWalletModal();
   const [legs, setLegs] = useState<Leg[]>(() => initial.map((l) => ({ ...l, status: l.route.best ? "ready" : "skipped" })));
   const [phase, setPhase] = useState<"review" | "working" | "finished">("review");
@@ -74,61 +70,70 @@ export function BuyModal({
 
   const set = (key: string, patch: Partial<Leg>) => setLegs((ls) => ls.map((l) => (l.key === key ? { ...l, ...patch } : l)));
 
+  async function waitForConfirmation(signature: string) {
+    for (let i = 0; i < 45; i++) {
+      const { value } = await connection.getSignatureStatuses([signature]);
+      const s = value[0];
+      if (s?.err) throw new Error("The swap failed onchain");
+      if (s && (s.confirmationStatus === "confirmed" || s.confirmationStatus === "finalized")) return;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    throw new Error("Not confirmed yet. Check Solscan before retrying.");
+  }
+
+  /**
+   * Buys company by company: a standard Jupiter swap per company, approved in
+   * the wallet with signAndSendTransaction. Wallets block multi-transaction
+   * signing requests from sites they don't know yet, so this is the path
+   * Phantom and others recommend.
+   */
   async function run() {
-    if (!publicKey) return setVisible(true);
+    if (!publicKey || !sendTransaction) return setVisible(true);
     setError(null);
     setPhase("working");
-    const taker = publicKey.toBase58();
+    const user = publicKey.toBase58();
     const todo = legs.filter((l) => l.status === "ready" || l.status === "failed");
 
-    // 1. Ask Jupiter Ultra for a transaction per company.
-    const built: Leg[] = [];
     for (const l of todo) {
       set(l.key, { status: "building", error: undefined });
-      try {
-        const amount = inputAmount(l.usd, inputMint, solUsd);
-        if (!amount) throw new Error("Missing SOL price");
-        const o = await ultraOrder({ inputMint, outputMint: l.route.best!.version.mint, amount, taker });
-        if (!o.transaction) throw new Error(o.errorMessage || "Jupiter could not build this swap");
-        const tx = VersionedTransaction.deserialize(b64ToBytes(o.transaction));
-        const leg = { ...l, status: "built" as const, tx, requestId: o.requestId };
-        built.push(leg);
-        set(l.key, leg);
-      } catch (e) {
-        set(l.key, { status: "failed", error: String((e as Error).message || e) });
+      const amount = inputAmount(l.usd, inputMint, solUsd);
+      if (!amount) {
+        set(l.key, { status: "failed", error: "Missing SOL price" });
+        continue;
       }
-    }
-    if (!built.length) {
-      setPhase("review");
-      setError("Nothing could be prepared. Check your balance and try again.");
-      return;
-    }
+      // The version picked earlier first, then the company's other versions.
+      const company = COMPANY_BY_KEY.get(l.key)!;
+      const best = l.route.best!.version;
+      const versions = [best, ...company.versions.filter((v) => v.mint !== best.mint)];
+      let built: { transaction: string; mint: string } | null = null;
+      for (const v of versions) {
+        try {
+          const s = await swapTransactionFor({ inputMint, outputMint: v.mint, amount, user });
+          built = { transaction: s.transaction, mint: v.mint };
+          break;
+        } catch {
+          // try the next version
+        }
+      }
+      if (!built) {
+        set(l.key, { status: "failed", error: "Not tradable right now (US market hours may apply)" });
+        continue;
+      }
 
-    // 2. One wallet prompt for the whole basket (falls back to one per swap).
-    let signed: VersionedTransaction[];
-    try {
-      if (signAllTransactions) signed = await signAllTransactions(built.map((b) => b.tx!));
-      else if (signTransaction) {
-        signed = [];
-        for (const b of built) signed.push(await signTransaction(b.tx!));
-      } else throw new Error("This wallet can't sign transactions");
-    } catch (e) {
-      built.forEach((b) => set(b.key, { status: "ready", tx: undefined }));
-      setPhase("review");
-      setError(/reject|denied|cancel/i.test(String(e)) ? "You cancelled the signature. Nothing was sent." : String((e as Error).message || e));
-      return;
-    }
-
-    // 3. Jupiter lands each signed swap.
-    for (let i = 0; i < built.length; i++) {
-      const b = built[i];
-      set(b.key, { status: "sending" });
       try {
-        const r = await ultraExecute(bytesToB64(signed[i].serialize()), b.requestId!);
-        if (r.status === "Success") set(b.key, { status: "done", sig: r.signature });
-        else set(b.key, { status: "failed", sig: r.signature, error: r.error || "Swap failed" });
+        set(l.key, { status: "built" });
+        const signature = await sendTransaction(VersionedTransaction.deserialize(b64ToBytes(built.transaction)), connection);
+        set(l.key, { status: "sending", sig: signature });
+        await waitForConfirmation(signature);
+        set(l.key, { status: "done", sig: signature });
       } catch (e) {
-        set(b.key, { status: "failed", error: String((e as Error).message || e) });
+        const msg = String((e as Error).message || e);
+        if (/reject|denied|cancel/i.test(msg)) {
+          set(l.key, { status: "ready" });
+          setError("You cancelled in your wallet. The rest wasn't sent.");
+          break;
+        }
+        set(l.key, { status: "failed", error: msg.slice(0, 140) });
       }
     }
     setPhase("finished");
@@ -150,7 +155,7 @@ export function BuyModal({
             <p className="text-sm text-muted">
               {phase === "finished"
                 ? `${doneLegs.length} of ${buyable.length} swaps landed on Solana.`
-                : `${buyable.length} swaps, ${money(total, currency, rate)} in ${payLabel}, one signature.`}
+                : `${buyable.length} swaps, ${money(total, currency, rate)} in ${payLabel}, one wallet approval per company.`}
             </p>
           </div>
           {phase !== "working" && (
@@ -254,7 +259,7 @@ export function BuyModal({
               ) : !publicKey ? (
                 "Connect wallet to buy"
               ) : (
-                `Sign once & buy ${buyable.length} for ${money(total, currency, rate)}`
+                `Buy ${buyable.length} for ${money(total, currency, rate)}`
               )}
             </button>
           )}
@@ -269,9 +274,9 @@ function LegBadge({ leg }: { leg: Leg }) {
     case "building":
       return <span className="inline-flex items-center gap-1 text-[11px] text-muted"><Spinner /> preparing</span>;
     case "built":
-      return <span className="text-[11px] text-muted">waiting for signature</span>;
+      return <span className="text-[11px] text-muted">approve in wallet</span>;
     case "sending":
-      return <span className="inline-flex items-center gap-1 text-[11px] text-brand"><Spinner /> landing</span>;
+      return <span className="inline-flex items-center gap-1 text-[11px] text-brand"><Spinner /> confirming</span>;
     case "done":
       return (
         <a href={`https://solscan.io/tx/${leg.sig}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium text-up">

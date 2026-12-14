@@ -24,8 +24,8 @@ const STEPS = [
     d: "Your budget is split by what you pay each company (or equally), with a $1 floor so small subscriptions still count.",
   },
   {
-    t: "5. Buy the whole basket with one signature",
-    d: "Jupiter Ultra builds one swap per company. Your wallet signs them all in one prompt, and Jupiter lands each swap on Solana. Your funds never pass through OwnIt.",
+    t: "5. Buy the whole basket, one approval per company",
+    d: "Jupiter builds one standard swap per company and your wallet approves and sends each one on Solana, the way wallets recommend. Your funds never pass through OwnIt.",
   },
   {
     t: "6. See it, share it",

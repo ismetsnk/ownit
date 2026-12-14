@@ -33,7 +33,7 @@ export default function Home() {
               </h1>
               <p className="mt-6 max-w-xl text-lg text-ink-2">
                 Netflix, ChatGPT, Starlink, your morning coffee. OwnIt reads what you pay, finds the company behind each one, and buys you a slice of all of them as
-                tokenized shares on Solana. One basket, one signature.
+                tokenized shares on Solana. One basket, straight from your wallet.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href="#build" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-black">

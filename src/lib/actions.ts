@@ -43,7 +43,7 @@ export function parsePicks(p: string | null): Pick[] {
   return out;
 }
 
-/** A Blink buys at most this many companies (one signature each). */
+/** A Blink buys at most this many companies (one approval each). */
 export const MAX_BLINK_LEGS = 5;
 export const MIN_BLINK_LEG_USD = 1;
 

@@ -30,6 +30,39 @@ export async function ultraExecute(signedTransaction: string, requestId: string)
   return (await res.json()) as { status: "Success" | "Failed"; signature?: string; error?: string; code?: number };
 }
 
+const SWAP = "https://lite-api.jup.ag/swap/v1";
+
+/**
+ * A standard Jupiter swap transaction for `user` to sign and send from their
+ * wallet (signAndSendTransaction). Wallets treat this as an ordinary swap.
+ */
+export async function swapTransactionFor(params: { inputMint: string; outputMint: string; amount: string; user: string }) {
+  const q = new URLSearchParams({
+    inputMint: params.inputMint,
+    outputMint: params.outputMint,
+    amount: params.amount,
+    slippageBps: "150",
+    restrictIntermediateTokens: "true",
+  });
+  const quoteRes = await fetch(`${SWAP}/quote?${q}`);
+  const quote = await quoteRes.json();
+  if (!quoteRes.ok || quote.error) throw new Error(quote.error || `Jupiter quote ${quoteRes.status}`);
+  const swapRes = await fetch(`${SWAP}/swap`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      quoteResponse: quote,
+      userPublicKey: params.user,
+      wrapAndUnwrapSol: true,
+      dynamicComputeUnitLimit: true,
+      prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 1_000_000, priorityLevel: "high" } },
+    }),
+  });
+  const swap = await swapRes.json();
+  if (!swapRes.ok || !swap.swapTransaction) throw new Error(swap.error || `Jupiter swap ${swapRes.status}`);
+  return { transaction: swap.swapTransaction as string, outAmount: quote.outAmount as string };
+}
+
 /** Effective cost in percent: how much value is lost between paying and receiving. */
 export function orderCostPct(o: UltraOrder) {
   if (typeof o.priceImpact === "number") return Math.abs(o.priceImpact) + (o.feeBps ?? 0) / 100;

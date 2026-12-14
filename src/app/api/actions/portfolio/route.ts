@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     type: "action",
     icon,
     title: `Own the ${picks.length === 1 ? "company" : `${picks.length} companies`} I pay every month`,
-    description: `${shown.join(", ")}${names.length > shown.length ? " and more" : ""}. Buy a slice of each as tokenized shares on Solana, split by what I pay. OwnIt picks the cheapest version of every company using CoinGecko data and Jupiter. Pay in SOL; one signature per company.`,
+    description: `${shown.join(", ")}${names.length > shown.length ? " and more" : ""}. Buy a slice of each as tokenized shares on Solana, split by what I pay. OwnIt picks the cheapest version of every company using CoinGecko data and Jupiter. Pay in SOL; one wallet approval per company.`,
     label: "Own them",
     links: {
       actions: [
