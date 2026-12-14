@@ -42,7 +42,7 @@ export function VersionsDrawer({
       if (alive) setChecks((c) => ({ ...c, [v.mint]: { state: "loading" } }));
       try {
         const o = await quoteOnce(USDC_MINT, v.mint, amount);
-        const out = Number(o.outAmount) / 10 ** v.decimals;
+        const out = (Number(o.outAmount) / 10 ** v.decimals) * (market?.versions[v.mint]?.uiMultiplier ?? 1);
         if (alive) setChecks((c) => ({ ...c, [v.mint]: out > 0 ? { state: "ok", cost: orderCostPct(o), out } : { state: "fail", reason: "No route" } }));
       } catch (e) {
         if (alive) setChecks((c) => ({ ...c, [v.mint]: { state: "fail", reason: friendlyError(e) } }));

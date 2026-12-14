@@ -34,10 +34,11 @@ export function inputAmount(usd: number, inputMint: string, solUsd: number | nul
   return String(Math.round((usd / solUsd) * 1e9));
 }
 
-async function tryVersion(v: Version, inputMint: string, amount: string): Promise<Tried & { order?: UltraOrder }> {
+async function tryVersion(v: Version, inputMint: string, amount: string, uiMultiplier = 1): Promise<Tried & { order?: UltraOrder }> {
   try {
     const order = await quoteOnce(inputMint, v.mint, amount);
-    const outTokens = Number(order.outAmount) / 10 ** v.decimals;
+    // Shares as the wallet will show them (Token-2022 scaled UI amount).
+    const outTokens = (Number(order.outAmount) / 10 ** v.decimals) * uiMultiplier;
     if (!(outTokens > 0)) return { version: v, ok: false, costPct: null, error: "No route" };
     return { version: v, ok: true, costPct: orderCostPct(order), outTokens, order };
   } catch (e) {
@@ -66,13 +67,14 @@ export async function findBest(companyKey: string, usd: number, market: MarketSn
   const candidates = buyableCandidates(company.versions, market?.versions, 3);
   const tried: (Tried & { order?: UltraOrder })[] = [];
   // Quote the deepest pool first; only shop around if it is expensive or fails.
-  const first = await tryVersion(candidates[0], inputMint, amount);
+  const mult = (v: Version) => market?.versions[v.mint]?.uiMultiplier ?? 1;
+  const first = await tryVersion(candidates[0], inputMint, amount, mult(candidates[0]));
   tried.push(first);
   if (!first.ok || (first.costPct ?? 99) > 0.6) {
     // Versions without DEX pools can still be quoted by Jupiter's RFQ makers.
     const rest = company.versions.filter((v) => v.mint !== candidates[0].mint);
     const ordered = [...candidates.slice(1), ...rest.filter((v) => !candidates.includes(v))].slice(0, 4);
-    tried.push(...(await mapLimit(ordered, 2, (v) => tryVersion(v, inputMint, amount))));
+    tried.push(...(await mapLimit(ordered, 2, (v) => tryVersion(v, inputMint, amount, mult(v)))));
   }
   const ok = tried.filter((t) => t.ok && t.order);
   if (!ok.length) {
