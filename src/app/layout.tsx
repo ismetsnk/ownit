@@ -19,13 +19,15 @@ export const metadata: Metadata = {
     images: ["/api/og"],
   },
   twitter: { card: "summary_large_image", images: ["/api/og"] },
+  other: { google: "notranslate" },
 };
 
 export const viewport: Viewport = { themeColor: "#f6f4ef" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full`}>
+    // translate="no": browser auto-translation rewrites "$2.50" into other currencies.
+    <html lang="en" translate="no" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
       </body>

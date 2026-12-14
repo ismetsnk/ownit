@@ -309,6 +309,7 @@ export function Builder() {
           rate={rate}
           picks={sel}
           origin={origin}
+          onPayWith={setPayWith}
           onClose={() => setBuying(false)}
           onDone={() => {}}
         />

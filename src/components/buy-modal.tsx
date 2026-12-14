@@ -33,6 +33,7 @@ export function BuyModal({
   origin,
   onClose,
   onDone,
+  onPayWith,
 }: {
   legs: { key: string; usd: number; route: RouteState }[];
   inputMint: string;
@@ -43,6 +44,7 @@ export function BuyModal({
   origin: string;
   onClose: () => void;
   onDone: () => void;
+  onPayWith: (mint: string) => void;
 }) {
   const { publicKey, signAllTransactions, signTransaction, wallet } = useWallet();
   const { setVisible } = useWalletModal();
@@ -59,6 +61,8 @@ export function BuyModal({
   // Paying in SOL also needs a little SOL left over for fees.
   const short = need !== null && have !== null && have < need + (inputMint === SOL_MINT ? 0.01 : 0);
   const lowSol = balances !== null && balances.sol < 0.004;
+  // Most wallets hold SOL, not USDC: offer to switch when SOL covers the basket.
+  const canPayWithSol = short && inputMint === USDC_MINT && balances !== null && solUsd !== null && balances.sol >= total / solUsd + 0.01;
 
   useEffect(() => {
     if (!publicKey) return;
@@ -196,7 +200,16 @@ export function BuyModal({
                 </span>
               </p>
             )}
-            {short && <p className="rounded-xl bg-warn-soft px-3 py-2 text-warn">You need about {need !== null ? fmtAmount(need) : "?"} {payLabel} for this basket. Lower the amount or top up your wallet.</p>}
+            {canPayWithSol ? (
+              <div className="flex items-center justify-between gap-3 rounded-xl bg-brand-soft px-3 py-2 text-brand-ink">
+                <span>No USDC in this wallet, but you have enough SOL.</span>
+                <button onClick={() => onPayWith(SOL_MINT)} className="shrink-0 rounded-full bg-brand px-3 py-1.5 font-semibold text-white hover:bg-brand-ink">
+                  Pay with SOL instead
+                </button>
+              </div>
+            ) : (
+              short && <p className="rounded-xl bg-warn-soft px-3 py-2 text-warn">You need about {need !== null ? fmtAmount(need) : "?"} {payLabel} for this basket. Lower the amount or top up your wallet.</p>
+            )}
             {lowSol && !short && <p className="rounded-xl bg-warn-soft px-3 py-2 text-warn">Keep a little SOL (about 0.005) for network fees. Jupiter covers fees for some larger swaps.</p>}
             {error && <p className="rounded-xl bg-down-soft px-3 py-2 text-down">{error}</p>}
             <p className="flex items-start gap-1.5 text-muted">
