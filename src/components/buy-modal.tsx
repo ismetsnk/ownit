@@ -12,6 +12,7 @@ import type { HoldingsResponse } from "@/lib/types";
 import { amount as fmtAmount, money } from "@/lib/format";
 import { CompanyLogo, Pill, Spinner } from "./ui";
 import { tweetIntent, type SharePick } from "@/lib/share";
+import { waitForSignature } from "@/lib/confirm";
 
 type LegStatus = "ready" | "building" | "built" | "sending" | "done" | "failed" | "skipped";
 type Leg = { key: string; usd: number; route: RouteState; status: LegStatus; sig?: string; error?: string };
@@ -55,10 +56,10 @@ export function BuyModal({
   const need = inputMint === USDC_MINT ? total : solUsd ? total / solUsd : null;
   const have = balances ? (inputMint === USDC_MINT ? balances.usdc : balances.sol) : null;
   // Paying in SOL also needs a little SOL left over for fees.
-  const short = need !== null && have !== null && have < need + (inputMint === SOL_MINT ? 0.01 : 0);
+  const short = need !== null && have !== null && have < need + (inputMint === SOL_MINT ? 0.005 : 0);
   const lowSol = balances !== null && balances.sol < 0.004;
   // Most wallets hold SOL, not USDC: offer to switch when SOL covers the basket.
-  const canPayWithSol = short && inputMint === USDC_MINT && balances !== null && solUsd !== null && balances.sol >= total / solUsd + 0.01;
+  const canPayWithSol = short && inputMint === USDC_MINT && balances !== null && solUsd !== null && balances.sol >= total / solUsd + 0.005;
 
   useEffect(() => {
     if (!publicKey) return;
@@ -70,16 +71,6 @@ export function BuyModal({
 
   const set = (key: string, patch: Partial<Leg>) => setLegs((ls) => ls.map((l) => (l.key === key ? { ...l, ...patch } : l)));
 
-  async function waitForConfirmation(signature: string) {
-    for (let i = 0; i < 45; i++) {
-      const { value } = await connection.getSignatureStatuses([signature]);
-      const s = value[0];
-      if (s?.err) throw new Error("The swap failed onchain");
-      if (s && (s.confirmationStatus === "confirmed" || s.confirmationStatus === "finalized")) return;
-      await new Promise((r) => setTimeout(r, 1500));
-    }
-    throw new Error("Not confirmed yet. Check Solscan before retrying.");
-  }
 
   /**
    * Buys company by company: a standard Jupiter swap per company, approved in
@@ -124,8 +115,8 @@ export function BuyModal({
         set(l.key, { status: "built" });
         const signature = await sendTransaction(VersionedTransaction.deserialize(b64ToBytes(built.transaction)), connection);
         set(l.key, { status: "sending", sig: signature });
-        await waitForConfirmation(signature);
-        set(l.key, { status: "done", sig: signature });
+        const confirmed = await waitForSignature(connection, signature);
+        set(l.key, { status: "done", sig: signature, error: confirmed === "confirmed" ? undefined : "Sent. Still confirming; check Solscan." });
       } catch (e) {
         const msg = String((e as Error).message || e);
         if (/reject|denied|cancel/i.test(msg)) {

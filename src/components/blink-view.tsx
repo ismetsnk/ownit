@@ -7,6 +7,7 @@ import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { VersionedTransaction } from "@solana/web3.js";
 import { CheckCircle2, ExternalLink, Zap } from "lucide-react";
 import { Spinner } from "./ui";
+import { waitForSignature } from "@/lib/confirm";
 
 // A small Solana Actions client: renders OwnIt's Blink and runs its chained steps.
 type LinkedAction = {
@@ -49,17 +50,6 @@ export function BlinkView({ p }: { p: string }) {
     };
   }, [p]);
 
-  async function waitForConfirmation(signature: string) {
-    for (let i = 0; i < 40; i++) {
-      const { value } = await connection.getSignatureStatuses([signature]);
-      const s = value[0];
-      if (s?.err) throw new Error("The swap failed onchain");
-      if (s && (s.confirmationStatus === "confirmed" || s.confirmationStatus === "finalized")) return;
-      await new Promise((r) => setTimeout(r, 1500));
-    }
-    throw new Error("Timed out waiting for confirmation. Check Solscan before retrying.");
-  }
-
   async function run(action: LinkedAction) {
     if (!publicKey) return setVisible(true);
     setError(null);
@@ -75,7 +65,7 @@ export function BlinkView({ p }: { p: string }) {
       const signature = await sendTransaction(tx, connection);
 
       setBusy("Confirming on Solana");
-      await waitForConfirmation(signature);
+      await waitForSignature(connection, signature);
       setSteps((s) => [...s, { message: post.message ?? "Swap confirmed", signature }]);
 
       if (post.links?.next?.type === "post") {
