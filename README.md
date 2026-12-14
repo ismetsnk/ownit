@@ -5,7 +5,7 @@
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) by CoinGecko API and Superteam · Consumer Apps track.
 
 - **Live app:** https://ownit-rust.vercel.app
-- **Demo video (3 min):** _add the video link_
+- **Demo video (2:52):** https://youtu.be/Ab0pVT6zX6Y (includes a real purchase on Solana mainnet with Phantom)
 
 ![OwnIt home](docs/home.png)
 
